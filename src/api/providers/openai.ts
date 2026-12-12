@@ -84,7 +84,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 		const enabledLegacyFormat = this.options.openAiLegacyFormat ?? false
 		const isAzureAiInference = this._isAzureAiInference(modelUrl)
 		const deepseekReasoner = modelId.includes("deepseek-reasoner") || enabledR1Format
-		const ark = modelUrl.includes(".volces.com")
+		const ark = this._isHostOrSubdomain(this._getUrlHost(modelUrl), "volces.com")
 
 		if (modelId.includes("o1") || modelId.includes("o3") || modelId.includes("o4")) {
 			yield* this.handleO3FamilyMessage(modelId, systemPrompt, messages)
@@ -374,20 +374,24 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 
 	private _getUrlHost(baseUrl?: string): string {
 		try {
-			return new URL(baseUrl ?? "").host
+			return new URL(baseUrl ?? "").hostname.toLowerCase()
 		} catch (error) {
 			return ""
 		}
 	}
 
+	private _isHostOrSubdomain(host: string, expected: string): boolean {
+		return host === expected || host.endsWith(`.${expected}`)
+	}
+
 	private _isGrokXAI(baseUrl?: string): boolean {
 		const urlHost = this._getUrlHost(baseUrl)
-		return urlHost.includes("x.ai")
+		return this._isHostOrSubdomain(urlHost, "x.ai")
 	}
 
 	private _isAzureAiInference(baseUrl?: string): boolean {
 		const urlHost = this._getUrlHost(baseUrl)
-		return urlHost.endsWith(".services.ai.azure.com")
+		return this._isHostOrSubdomain(urlHost, "services.ai.azure.com")
 	}
 
 	/**
