@@ -18,11 +18,13 @@ fi
 
 $pnpm_cmd install --frozen-lockfile --ignore-scripts
 
-changed_files=$(git diff --name-only --diff-filter=ACMR "@{upstream}"..HEAD -z -- \
+checked=0
+while IFS= read -r -d '' file; do
+  "$pnpm_cmd" exec prettier --check "$file" || exit 1
+  checked=$((checked + 1))
+done < <(git diff --name-only --diff-filter=ACMR "@{upstream}"..HEAD -z -- \
   '*.js' '*.jsx' '*.ts' '*.tsx' '*.json' '*.css' '*.md')
-if [ -n "$changed_files" ]; then
-  printf '%s' "$changed_files" | xargs -0 "$pnpm_cmd" exec prettier --check
-fi
+echo "Formatted outgoing files checked: $checked"
 
 # Check for new changesets.
 NEW_CHANGESETS=$(find .changeset -name "*.md" ! -name "README.md" | wc -l | tr -d ' ')
