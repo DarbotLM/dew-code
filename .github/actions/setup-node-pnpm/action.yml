@@ -6,11 +6,11 @@ inputs:
     node-version:
         description: "Node.js version to use"
         required: false
-        default: "20.19.2"
+        default: "26.13.1"
     pnpm-version:
         description: "pnpm version to use"
         required: false
-        default: "10.8.1"
+        default: "12.21.0"
     skip-install:
         description: "Skip dependency installation"
         required: false

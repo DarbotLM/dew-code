@@ -35,7 +35,7 @@ The initial build process can take a minute or two. Upon success you should see 
 Additionally, you'll find in Docker Desktop that database and redis services are running:
 <img width="1283" src="https://github.com/user-attachments/assets/ad75d791-9cc7-41e3-8168-df7b21b49da2" />
 
-Navigate to [localhost:3446](http://localhost:3446/) in your browser and click the  button.
+Navigate to [localhost:3446](http://localhost:3446/) in your browser and click the button.
 
 By default a evals run will run all programming exercises in [Dew-Coder Evals](https://github.com/darbotlm/dew-code-Evals) repository with the Claude Sonnet 4 model and default settings. For basic configuration you can specify the LLM to use and any subset of the exercises you'd like. For advanced configuration you can import a Dew-Coder settings file which will allow you to run the evals with Dew-Coder configured any way you'd like (this includes custom modes, a footgun prompt, etc).
 
@@ -81,7 +81,7 @@ cd packages/evals && ./scripts/setup.sh
 The setup script does the following:
 
 - Installs development tools: Homebrew, asdf, GitHub CLI, pnpm
-- Installs programming languages: Node.js 20.19.2, Python 3.13.2, Go 1.24.2, Rust 1.85.1, Java 17
+- Installs programming languages: Node.js 26.13.1, Python 3.13.2, Go 1.24.2, Rust 1.85.1, Java 17
 - Sets up VS Code with required extensions
 - Configures Docker services (PostgreSQL, Redis)
 - Clones/updates the evals repository

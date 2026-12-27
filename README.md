@@ -101,8 +101,8 @@ Make Dew-Coder work your way with:
 
 ### Prerequisites
 
-- Node.js 20.19.2
-- pnpm 10.8.1
+- Node.js 26.13.1
+- pnpm 12.21.0
 - Corepack enabled before installing dependencies
 
 1. **Clone** the repo:
