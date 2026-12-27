@@ -97,5 +97,5 @@ export function formatGitSuggestion(commit: {
 
 // Helper function to unescape paths with backslash-escaped spaces
 export function unescapeSpaces(path: string): string {
-	return path.replace(/\\ /g, " ")
+	return path.replace(/\\([\\ ])/g, "$1")
 }

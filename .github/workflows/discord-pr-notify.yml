@@ -5,22 +5,29 @@ on:
   pull_request_target:
     types: [opened]
 
+permissions: {}
+
 jobs:
   notify:
     runs-on: ubuntu-latest
     if: github.head_ref != 'changeset-release/main'
     steps:
       - name: Send Discord Notification
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
           PAYLOAD=$(jq -n \
-            --arg title "${{ github.event.pull_request.title }}" \
-            --arg url "${{ github.event.pull_request.html_url }}" \
-            --arg author "${{ github.event.pull_request.user.login }}" \
+            --arg title "$PR_TITLE" \
+            --arg url "$PR_URL" \
+            --arg author "$PR_AUTHOR" \
             '{
               content: (" **New PR:** " + $title + "\nLink: <" + $url + ">\nAuthor: **Author:** " + $author),
               thread_name: ($title + " by " + $author)
             }')
 
-          curl -X POST "${{ secrets.DISCORD_WEBHOOK }}" \
+          curl --fail-with-body --show-error --silent -X POST "$DISCORD_WEBHOOK" \
           -H "Content-Type: application/json" \
           -d "$PAYLOAD"
