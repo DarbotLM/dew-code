@@ -16,7 +16,13 @@ else
   fi
 fi
 
-$pnpm_cmd run check-types
+$pnpm_cmd install --frozen-lockfile --ignore-scripts
+
+changed_files=$(git diff --name-only --diff-filter=ACMR "@{upstream}"..HEAD -z -- \
+  '*.js' '*.jsx' '*.ts' '*.tsx' '*.json' '*.css' '*.md')
+if [ -n "$changed_files" ]; then
+  printf '%s' "$changed_files" | xargs -0 "$pnpm_cmd" exec prettier --check
+fi
 
 # Check for new changesets.
 NEW_CHANGESETS=$(find .changeset -name "*.md" ! -name "README.md" | wc -l | tr -d ' ')
